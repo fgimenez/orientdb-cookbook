@@ -6,6 +6,15 @@ file node['orientdb']['init_script'] do
   mode "0755"
 end
 
+# Add LSB headers to the init script so chkconfig can enable & disable the service.
+execute 'set init script chkconfig header' do
+  command "sed -i '2i # chkconfig: 2345 95 05' #{node['orientdb']['init_script']}"
+end
+
+execute 'set init script description header' do
+  command "sed -i '3i # description: OrientDB' #{node['orientdb']['init_script']}"
+end
+
 execute 'set db path' do
   command "sed -i 's#DB_DIR=\".*\"#DB_DIR=\"#{node['orientdb']['installation_directory']}\"#' #{node['orientdb']['init_script']}"
 end

@@ -18,6 +18,16 @@ describe 'orientdb::scripts' do
        expect(runner).to create_file($init_script).with(mode: '0755')
     end
 
+    it 'should have the right content for the chkconfig header' do
+      expect(runner).
+        to run_execute("sed -i '2i # chkconfig: 2345 95 05' #{$init_script}")
+    end
+
+    it 'should have the right content for the description header' do
+      expect(runner).
+        to run_execute("sed -i '3i # description: OrientDB' #{$init_script}")
+    end
+
     it 'should have the right content for the db path' do
       expect(runner).
         to run_execute("sed -i 's#DB_DIR=\".*\"#DB_DIR=\"#{$installation_directory}\"#' #{$init_script}")
